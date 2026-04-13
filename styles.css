@@ -1,0 +1,303 @@
+/* ===== RESET & BASE ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #3578d4;
+  --teal: #3ec9bc;
+  --coral: #e96f56;
+  --white: #ffffff;
+  --card-bg: rgba(255, 255, 255, 0.12);
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  --radius: 14px;
+  --input-radius: 50px;
+}
+
+body {
+  background-color: var(--bg);
+  font-family: 'Poppins', sans-serif;
+  min-height: 100dvh;
+  color: var(--white);
+}
+
+/* ===== APP WRAPPER ===== */
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 36px 18px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* ===== TITLE ===== */
+.title {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.6rem, 6vw, 2.2rem);
+  letter-spacing: 0.18em;
+  text-align: center;
+  color: var(--white);
+  text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* ===== INPUT ROW ===== */
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  background: var(--white);
+  border-radius: var(--input-radius);
+  padding: 6px 6px 6px 20px;
+  box-shadow: var(--shadow);
+}
+
+.task-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  color: #333;
+  padding: 8px 0;
+}
+
+.task-input::placeholder {
+  color: #aaa;
+}
+
+.add-btn {
+  background: var(--bg);
+  color: var(--white);
+  border: none;
+  border-radius: 50px;
+  width: 48px;
+  height: 48px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 0.9rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, background 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-btn:active {
+  transform: scale(0.92);
+  background: #2a5fb5;
+}
+
+/* ===== COLUMNS ===== */
+.columns {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.column {
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+/* ===== COLUMN HEADERS ===== */
+.column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.03em;
+  color: var(--white);
+}
+
+.active-header   { background: var(--teal); }
+.achieved-header { background: var(--coral); }
+
+/* ===== BADGE ===== */
+.badge {
+  background: rgba(255,255,255,0.3);
+  color: var(--white);
+  font-size: 0.78rem;
+  font-weight: 800;
+  min-width: 24px;
+  height: 24px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 7px;
+}
+
+/* ===== TASK LIST ===== */
+.task-list {
+  list-style: none;
+  background: var(--card-bg);
+  min-height: 52px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.task-list:empty::after {
+  content: 'No tasks yet';
+  display: block;
+  text-align: center;
+  padding: 16px;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.45);
+  font-style: italic;
+}
+
+/* ===== TASK ITEM ===== */
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.13);
+  margin: 6px 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  animation: slideIn 0.25s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.task-text {
+  flex: 1;
+  font-size: 0.93rem;
+  font-weight: 500;
+  color: var(--white);
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+.task-text.done {
+  text-decoration: line-through;
+  opacity: 0.65;
+}
+
+/* ===== ACTION BUTTONS ===== */
+.btn-check,
+.btn-delete {
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1rem;
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+.btn-check:active,
+.btn-delete:active {
+  transform: scale(0.88);
+}
+
+.btn-check {
+  background: rgba(255,255,255,0.25);
+  color: var(--white);
+}
+
+.btn-check:hover {
+  background: rgba(255,255,255,0.4);
+}
+
+.btn-delete {
+  background: rgba(255, 80, 60, 0.35);
+  color: var(--white);
+}
+
+.btn-delete:hover {
+  background: rgba(255, 80, 60, 0.55);
+}
+
+/* ===== TOAST NOTIFICATION ===== */
+.toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: rgba(20,20,20,0.88);
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-family: 'Poppins', sans-serif;
+  white-space: nowrap;
+  opacity: 0;
+  transition: all 0.3s ease;
+  z-index: 999;
+  pointer-events: none;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ===== PWA INSTALL BANNER ===== */
+.install-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--white);
+  animation: slideIn 0.3s ease;
+}
+
+.install-banner.show {
+  display: flex;
+}
+
+.install-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.install-yes {
+  background: var(--white);
+  color: var(--bg);
+  border: none;
+  border-radius: 50px;
+  padding: 6px 16px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.install-yes:active {
+  transform: scale(0.93);
+}
+
+.install-no {
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,0.7);
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 4px 6px;
+  line-height: 1;
+}
